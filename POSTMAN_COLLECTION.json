@@ -1,0 +1,125 @@
+{
+  "info": {
+    "name": "Event Management Portal API (Babaji Shivram)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "token", "value": "" },
+    { "key": "timezone", "value": "Asia/Kolkata" }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Auth - Login (Admin)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\",\n  \"timezone\": \"Asia/Kolkata\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "Auth - Me",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/auth/me"
+      }
+    },
+    {
+      "name": "Events - List Published (By Timezone)",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "x-timezone", "value": "{{timezone}}" }
+        ],
+        "url": "{{baseUrl}}/api/events?timezone={{timezone}}"
+      }
+    },
+    {
+      "name": "Events - Create (Multipart with Photos)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "title", "value": "Sample Logistics Conference", "type": "text" },
+            { "key": "description", "value": "Detailed description of the upcoming conference event.", "type": "text" },
+            { "key": "categoryId", "value": "1", "type": "text" },
+            { "key": "publishAt", "value": "2026-12-30T10:00", "type": "text" },
+            { "key": "timezone", "value": "Asia/Kolkata", "type": "text" },
+            { "key": "photos", "type": "file", "src": [] }
+          ]
+        },
+        "url": "{{baseUrl}}/api/events"
+      }
+    },
+    {
+      "name": "Events - Delete (Soft)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/events/1"
+      }
+    },
+    {
+      "name": "Admin - Events (Filter: published | unpublished | all | deleted)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/admin/events?status=unpublished&timezone=America/New_York"
+      }
+    },
+    {
+      "name": "Admin - Delete Event (Temporary or Permanent)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/admin/events/1?type=temporary"
+      }
+    },
+    {
+      "name": "Admin - Restore Event",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/admin/events/1/restore"
+      }
+    },
+    {
+      "name": "Admin - Nested Categories Tree",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/admin/categories"
+      }
+    },
+    {
+      "name": "Admin - Add Nested Category",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Air Freight\",\n  \"description\": \"Subcategory under Logistics\",\n  \"parentId\": 4\n}"
+        },
+        "url": "{{baseUrl}}/api/admin/categories"
+      }
+    }
+  ]
+}

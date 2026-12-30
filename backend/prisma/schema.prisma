@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int       @id @default(autoincrement())
+  username        String    @unique
+  email           String    @unique
+  fullName        String
+  passwordHash    String
+  role            String    @default("USER") // "USER" or "ADMIN"
+  timezone        String    @default("Asia/Kolkata")
+  activeSessionId String?
+  lastLoginAt     DateTime?
+  lastUserAgent   String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  events          Event[]
+}
+
+model Category {
+  id          Int        @id @default(autoincrement())
+  name        String
+  slug        String     @unique
+  description String?
+  parentId    Int?
+  parent      Category?  @relation("CategoryTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children    Category[] @relation("CategoryTree")
+  events      Event[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([parentId])
+}
+
+model Event {
+  id          Int          @id @default(autoincrement())
+  title       String
+  description String
+  publishAt   DateTime     // Always stored in UTC
+  categoryId  Int
+  category    Category     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  createdById Int
+  createdBy   User         @relation(fields: [createdById], references: [id], onDelete: Cascade)
+  media       EventMedia[]
+  isDeleted   Boolean      @default(false) // Soft delete flag
+  deletedAt   DateTime?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([categoryId])
+  @@index([createdById])
+  @@index([publishAt])
+  @@index([isDeleted])
+}
+
+model EventMedia {
+  id           Int      @id @default(autoincrement())
+  eventId      Int
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  fileName     String
+  originalName String
+  filePath     String
+  mimeType     String
+  sizeBytes    Int
+  createdAt    DateTime @default(now())
+
+  @@index([eventId])
+}

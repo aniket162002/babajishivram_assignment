@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+.env
+*.log
+.DS_Store
+*.zip
+backend/uploads/*
+!backend/uploads/.gitkeep
+!backend/uploads/sample-*.svg
