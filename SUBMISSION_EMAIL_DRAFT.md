@@ -12,7 +12,7 @@ Thank you for shortlisting my profile for the Node.js Backend Developer position
 
 I have completed the **Event Management Portal** assignment within the given timeline. Please find the submission details below:
 
-- **Git Repository URL:** `<PASTE_YOUR_GITHUB_GITLAB_URL_HERE>`
+- **Git Repository URL:** https://github.com/aniket162002/babajishivram_assignment
 - **Submission Archive (Code + Database + Executable Launchers):** `Event_Management_Portal_Submission.zip` (attached)
 - **Updated CV:** `<ATTACH_YOUR_UPDATED_CV.pdf>`
 - **Expected Salary (CTC):** `<YOUR_EXPECTED_SALARY>`
